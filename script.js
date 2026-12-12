@@ -3,45 +3,63 @@ const { useState } = React;
 const navigation = [
     ['Home', 'home'],
     ['About', 'about'],
+    ['Skills', 'skills'],
     ['Services', 'services'],
-    ['Projects', 'projects'],
     ['Contact', 'contact']
 ];
 
 const stats = [
-    { value: '3+', label: 'Years Experience' },
-    { value: '12+', label: 'Projects Built' },
-    { value: '98%', label: 'Client Satisfaction' },
     { value: '24/7', label: 'Creative Support' }
 ];
 
 const services = [
-    { icon: 'fa-brands fa-html5', title: 'UI/UX Design', text: 'Clean interfaces, intuitive layouts, and engaging user journeys that feel premium.' },
-    { icon: 'fa-solid fa-code', title: 'Frontend Development', text: 'Responsive websites and dashboards crafted with attention to speed, clarity, and usability.' },
-    { icon: 'fa-solid fa-mobile-screen-button', title: 'Mobile-first Design', text: 'Fluid interfaces that adapt beautifully across phones, tablets, and desktops.' },
-    { icon: 'fa-solid fa-rocket', title: 'Landing Pages', text: 'High-converting pages designed to drive actions, leads, and brand trust.' }
+    { icon: 'fa-solid fa-code', title: 'Web Development', text: 'Modern, high-performance websites built with clean code and polished, reliable functionality.' },
+    { icon: 'fa-solid fa-palette', title: 'UI/UX Design', text: 'Thoughtful interfaces and intuitive user journeys designed to feel premium and easy to use.' },
+    { icon: 'fa-solid fa-cart-shopping', title: 'E-commerce Development', text: 'Conversion-focused online stores with seamless shopping experiences and scalable structure.' },
+    { icon: 'fa-solid fa-server', title: 'Backend Development', text: 'Secure and scalable backend solutions using Node.js and .NET for real-world applications.' },
+    { icon: 'fa-solid fa-mobile-screen-button', title: 'Responsive Web Design', text: 'Fluid, mobile-first layouts that deliver a consistent experience across every screen size.' },
+    { icon: 'fa-solid fa-cloud-arrow-up', title: 'Website Deployment', text: 'Professional setup and deployment with Git, GitHub, and Vercel for a smooth launch.' }
 ];
 
 const skills = [
-    { category: 'Frontend', items: ['HTML5', 'CSS3', 'JavaScript', 'React', 'Responsive Design'] },
-    { category: 'Design', items: ['UI Design', 'UX Strategy', 'Wireframes', 'Figma', 'Brand Styling'] },
-    { category: 'Workflow', items: ['Git', 'SEO Basics', 'Performance', 'Accessibility', 'Testing'] }
-];
-
-const experience = [
-    { period: '2023 - Present', title: 'Frontend Developer', company: 'Freelance / Personal Projects', details: 'Creating modern portfolio websites, landing pages, and responsive digital experiences for personal brands and businesses.' },
-    { period: '2021 - 2023', title: 'Web Designer', company: 'Creative Client Work', details: 'Designed and built user-friendly interfaces with a focus on conversion, clarity, and polished presentation.' }
-];
-
-const projects = [
-    { icon: 'fas fa-baseball-ball', title: 'Cricket Portfolio', description: 'A modern sports portfolio design built with HTML, CSS, and JavaScript for a crisp and engaging presentation.', href: 'Cricket%20portfolio/index.html', label: 'View Project' },
-    { icon: 'fas fa-code', title: 'Portfolio Redesign', description: 'A sleek personal brand concept focused on storytelling, product positioning, and premium visual polish.', href: '#contact', label: 'Request Similar' },
-    { icon: 'fas fa-laptop-code', title: 'Landing Page', description: 'A conversion-driven landing page for service-based businesses with clear messaging and strong CTAs.', href: '#contact', label: 'Discuss Project' }
-];
-
-const testimonials = [
-    { quote: 'Azaan brings a strong eye for design and a clean coding approach. Every detail feels intentional and modern.', author: 'Client Feedback' },
-    { quote: 'The website looked premium and responsive from the very first draft. It instantly felt more professional.', author: 'Business Client' }
+    {
+        category: 'Frontend Development',
+        icon: 'fa-solid fa-window-maximize',
+        items: [
+            { name: 'HTML5', icon: 'fa-brands fa-html5' },
+            { name: 'CSS3', icon: 'fa-brands fa-css3-alt' },
+            { name: 'JavaScript', icon: 'fa-brands fa-js' },
+            { name: 'React.js', icon: 'fa-brands fa-react' },
+            { name: 'Bootstrap', icon: 'fa-brands fa-bootstrap' },
+            { name: 'Tailwind CSS', icon: 'fa-solid fa-wind' }
+        ]
+    },
+    {
+        category: 'Backend Development',
+        icon: 'fa-solid fa-server',
+        items: [
+            { name: 'Node.js', icon: 'fa-brands fa-node-js' },
+            { name: '.NET', icon: 'fa-solid fa-microsoft' },
+            { name: 'C#', icon: 'fa-solid fa-code' }
+        ]
+    },
+    {
+        category: 'Tools & Version Control',
+        icon: 'fa-solid fa-toolbox',
+        items: [
+            { name: 'Git', icon: 'fa-brands fa-git-alt' },
+            { name: 'GitHub', icon: 'fa-brands fa-github' },
+            { name: 'Vercel', icon: 'fa-solid fa-cloud-arrow-up' }
+        ]
+    },
+    {
+        category: 'Currently Exploring',
+        icon: 'fa-solid fa-compass',
+        items: [
+            { name: 'Full-Stack Development', icon: 'fa-solid fa-layer-group' },
+            { name: 'Modern Web Technologies', icon: 'fa-solid fa-bolt' }
+        ]
+    }
 ];
 
 const process = [
@@ -49,6 +67,19 @@ const process = [
     'Visual design and UX',
     'Responsive development',
     'Testing and launch'
+];
+
+const aboutCards = [
+    { icon: 'fa-solid fa-code', label: 'Currently Learning', value: 'Node.js & .NET' },
+    { icon: 'fa-solid fa-layer-group', label: 'Main Focus', value: 'Full-Stack Development' },
+    { icon: 'fa-solid fa-rocket', label: 'My Goal', value: 'Building Real-World Projects' },
+    { icon: 'fa-solid fa-arrows-spin', label: 'My Mindset', value: 'Learn, Build, Improve' }
+];
+
+const developerJourney = [
+    { step: '01', title: 'Started with HTML & CSS', text: 'Built a strong foundation in structure, layouts, and responsive design.' },
+    { step: '02', title: 'Learned JavaScript & React', text: 'Built a strong understanding of interactions, components, and modern frontend development.' },
+    { step: '03', title: 'Exploring Backend Development', text: 'Now learning Node.js, .NET, and server-side technologies for full-stack development.' }
 ];
 
 function scrollToSection(id) {
@@ -62,7 +93,7 @@ function Navbar({ menuOpen, setMenuOpen }) {
         <nav className="navbar">
             <div className="nav-container">
                 <div className="nav-logo">
-                    <a href="#home">A.</a>
+                    <a href="#home">A.A</a>
                 </div>
 
                 <button
@@ -115,24 +146,9 @@ function Hero() {
 
                     <div className="action-buttons">
                         <button type="button" className="btn btn-hire" onClick={() => scrollToSection('contact')}>Hire Me</button>
-                        <button type="button" className="btn btn-contact" onClick={() => scrollToSection('projects')}>View Work</button>
+                        <button type="button" className="btn btn-contact" onClick={() => scrollToSection('about')}>About Me</button>
                     </div>
                 </div>
-
-                <div className="hero-visual">
-                    <div className="profile-card glass-card">
-                        <img src="img.png" alt="Azaan Ahmed" />
-                    </div>
-                </div>
-            </div>
-
-            <div className="stats-grid">
-                {stats.map((item) => (
-                    <div className="stat-card glass-card" key={item.label}>
-                        <strong>{item.value}</strong>
-                        <span>{item.label}</span>
-                    </div>
-                ))}
             </div>
         </section>
     );
@@ -140,35 +156,62 @@ function Hero() {
 
 function About() {
     return (
-        <section id="about" className="content-section">
+        <section id="about" className="content-section about-section">
             <div className="section-heading">
                 <span className="section-kicker">About</span>
-                <h2>Designing simple experiences with real impact.</h2>
+                <h2>I&apos;m Azaan Ahmed, a frontend developer growing into full-stack development.</h2>
             </div>
 
-            <div className="about-wrap">
-                <div className="about-copy">
-                    <p>
-                        I&apos;m a frontend-focused creator who enjoys blending visual storytelling, usability, and clean code to deliver standout user experiences.
-                    </p>
-                    <p>
-                        My work focuses on building polished websites that feel premium, run smoothly, and communicate value clearly from the first scroll.
-                    </p>
+            <div className="about-layout">
+                <div className="about-intro">
+                    <div className="about-copy">
+                        <p>
+                            I enjoy turning ideas into clean, responsive, and visually engaging web experiences. I have learned JavaScript and React, and I enjoy using them to build structured, interactive interfaces.
+                        </p>
+                        <p>
+                            I&apos;m now expanding from frontend development into backend technologies so I can build complete, real-world web applications.
+                        </p>
+                    </div>
+
+                    <div className="journey-summary glass-card">
+                        <span className="journey-label">My Journey</span>
+                        <p>
+                            I began with HTML and CSS, learned JavaScript and React, and am now exploring backend development with technologies such as Node.js and .NET.
+                        </p>
+                    </div>
                 </div>
 
-                <div className="about-points glass-card">
-                    <div>
-                        <strong>01</strong>
-                        <span>Brand-aware design</span>
-                    </div>
-                    <div>
-                        <strong>02</strong>
-                        <span>High-quality UX</span>
-                    </div>
-                    <div>
-                        <strong>03</strong>
-                        <span>Clean frontend code</span>
-                    </div>
+                <div className="about-cards">
+                    {aboutCards.map((card) => (
+                        <article className="about-card glass-card" key={card.label}>
+                            <div className="about-card-icon">
+                                <i className={card.icon}></i>
+                            </div>
+                            <div>
+                                <span>{card.label}</span>
+                                <h3>{card.value}</h3>
+                            </div>
+                        </article>
+                    ))}
+                </div>
+            </div>
+
+            <div className="developer-timeline-wrap">
+                <div className="developer-timeline-heading">
+                    <span>My Developer Journey</span>
+                </div>
+                <div className="developer-timeline">
+                    {developerJourney.map((item) => (
+                        <article className="timeline-stage" key={item.step}>
+                            <div className="timeline-stage-marker">
+                                <span>{item.step}</span>
+                            </div>
+                            <div className="timeline-stage-content">
+                                <h3>{item.title}</h3>
+                                <p>{item.text}</p>
+                            </div>
+                        </article>
+                    ))}
                 </div>
             </div>
         </section>
@@ -198,98 +241,29 @@ function Services() {
     );
 }
 
-function Experience() {
-    return (
-        <section className="content-section">
-            <div className="section-heading">
-                <span className="section-kicker">Experience</span>
-                <h2>My journey so far.</h2>
-            </div>
-
-            <div className="timeline">
-                {experience.map((item) => (
-                    <div className="timeline-item glass-card" key={item.title}>
-                        <span className="timeline-period">{item.period}</span>
-                        <h3>{item.title}</h3>
-                        <p className="timeline-company">{item.company}</p>
-                        <p>{item.details}</p>
-                    </div>
-                ))}
-            </div>
-        </section>
-    );
-}
-
 function Skills() {
     return (
-        <section className="content-section">
+        <section id="skills" className="content-section skills-section">
             <div className="section-heading">
-                <span className="section-kicker">Skills</span>
-                <h2>Tools and strengths.</h2>
+                <span className="section-kicker">Technology & Skills</span>
+                <h2>My development toolkit.</h2>
             </div>
 
             <div className="skills-grid">
                 {skills.map((group) => (
                     <div className="skill-group glass-card" key={group.category}>
-                        <h3>{group.category}</h3>
+                        <h3>
+                            <i className={group.icon}></i>
+                            {group.category}
+                        </h3>
                         <div className="skill-list">
                             {group.items.map((skill) => (
-                                <span key={skill} className="skill-tag">{skill}</span>
+                                <span key={skill.name} className="skill-tag">
+                                    <i className={skill.icon}></i>
+                                    {skill.name}
+                                </span>
                             ))}
                         </div>
-                    </div>
-                ))}
-            </div>
-        </section>
-    );
-}
-
-function Projects() {
-    return (
-        <section id="projects" className="content-section">
-            <div className="section-heading">
-                <span className="section-kicker">Projects</span>
-                <h2>Selected work and ideas.</h2>
-            </div>
-
-            <div className="projects-grid">
-                {projects.map((project) => (
-                    <article className="project-card glass-card" key={project.title}>
-                        <div className="project-image">
-                            <i className={project.icon}></i>
-                        </div>
-                        <div className="project-body">
-                            <h3>{project.title}</h3>
-                            <p>{project.description}</p>
-                            <a
-                                className="btn btn-project"
-                                href={project.href}
-                                target={project.href.startsWith('#') ? undefined : '_blank'}
-                                rel={project.href.startsWith('#') ? undefined : 'noopener'}
-                            >
-                                {project.label}
-                            </a>
-                        </div>
-                    </article>
-                ))}
-            </div>
-        </section>
-    );
-}
-
-function Testimonials() {
-    return (
-        <section className="content-section">
-            <div className="section-heading">
-                <span className="section-kicker">Testimonials</span>
-                <h2>Feedback that speaks for itself.</h2>
-            </div>
-
-            <div className="testimonial-grid">
-                {testimonials.map((item) => (
-                    <div className="testimonial-card glass-card" key={item.author}>
-                        <p>&ldquo;{item.quote}&rdquo;</p>
-                        <span>{item.author}</span>
                     </div>
                 ))}
             </div>
@@ -302,36 +276,50 @@ function Contact() {
         <section id="contact" className="content-section contact-section">
             <div className="section-heading">
                 <span className="section-kicker">Contact</span>
-                <h2>Let&apos;s create something memorable.</h2>
+                <h2>Let&apos;s build something great.</h2>
             </div>
 
             <div className="contact-shell glass-card">
                 <div className="contact-copy">
+                    <span className="contact-kicker">Have a project in mind?</span>
                     <p>
-                        Need a modern website, portfolio, or landing page that feels professional and polished? Let&apos;s build it.
+                        Share your idea, question, or project details. I&apos;ll receive your message directly in my email.
                     </p>
+                    <div className="contact-details">
+                        <a href="mailto:ahmedazaan272@gmail.com">
+                            <i className="fa-solid fa-envelope"></i>
+                            <span>ahmedazaan272@gmail.com</span>
+                        </a>
+                    </div>
                     <div className="contact-points">
                         {process.map((step) => (
-                            <span key={step}>{step}</span>
+                            <span key={step}><i className="fa-solid fa-check"></i>{step}</span>
                         ))}
                     </div>
                 </div>
 
                 <form className="contact-form" action="https://formsubmit.co/ahmedazaan272@gmail.com" method="POST">
-                    <input type="hidden" name="_subject" value="New message from your portfolio" />
+                    <input type="hidden" name="_subject" value="New portfolio message" />
                     <input type="hidden" name="_template" value="table" />
-                    <input type="hidden" name="_captcha" value="true" />
+                    <input type="hidden" name="_captcha" value="false" />
+                    <input type="text" name="_honey" className="honeypot" tabIndex="-1" autoComplete="off" />
 
                     <div className="form-group">
-                        <input type="text" name="name" placeholder="Your Name" required />
+                        <label htmlFor="contact-name">Your Name</label>
+                        <input id="contact-name" type="text" name="name" placeholder="Enter your name" required />
                     </div>
                     <div className="form-group">
-                        <input type="email" name="email" placeholder="Your Email" required />
+                        <label htmlFor="contact-email">Email Address</label>
+                        <input id="contact-email" type="email" name="_replyto" placeholder="Enter your email" required />
                     </div>
                     <div className="form-group">
-                        <textarea name="message" placeholder="Your Message" rows="5" required></textarea>
+                        <label htmlFor="contact-message">Your Message</label>
+                        <textarea id="contact-message" name="message" placeholder="Tell me about your project" rows="5" required></textarea>
                     </div>
-                    <button type="submit" className="btn btn-submit">Send Message</button>
+                    <button type="submit" className="btn btn-submit">
+                        <span>Send Message</span>
+                        <i className="fa-solid fa-arrow-right"></i>
+                    </button>
                 </form>
             </div>
         </section>
@@ -339,20 +327,34 @@ function Contact() {
 }
 
 function Footer() {
-    const year = 2026;
+    const year = new Date().getFullYear();
 
     return (
         <footer className="footer">
-            <div className="footer-container">
-                <p className="footer-text">&copy; {year} Azaan Ahmed. All rights reserved.</p>
-                <div className="social-icons">
-                    <span className="social-icon" role="img" aria-label="Instagram">
-                        <i className="fab fa-instagram"></i>
-                    </span>
-                    <span className="social-icon" role="img" aria-label="Facebook">
-                        <i className="fab fa-facebook"></i>
-                    </span>
+            <div className="footer-container footer-links-only">
+                <div className="footer-actions">
+                    <div className="social-icons">
+                        <a className="social-icon social-instagram" href="https://www.instagram.com/itx_azaan_10/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                            <i className="fab fa-instagram"></i>
+                        </a>
+                        <a className="social-icon social-facebook" href="https://www.facebook.com/reel/680324700873001" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                            <i className="fab fa-facebook-f"></i>
+                        </a>
+                        <a className="social-icon social-linkedin" href="https://www.linkedin.com/in/azaan-ahmed-846913348/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                            <i className="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                    <button
+                        type="button"
+                        className="footer-top"
+                        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+                        aria-label="Back to top"
+                    >
+                        <i className="fa-solid fa-arrow-up"></i>
+                    </button>
                 </div>
+
+                <p className="footer-copyright">&copy; {year} Azaan Ahmed. All rights reserved.</p>
             </div>
         </footer>
     );
@@ -367,11 +369,8 @@ function App() {
             <main>
                 <Hero />
                 <About />
-                <Services />
-                <Experience />
                 <Skills />
-                <Projects />
-                <Testimonials />
+                <Services />
                 <Contact />
             </main>
             <Footer />
