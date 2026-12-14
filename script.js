@@ -343,7 +343,7 @@ function Footer() {
                         <a className="social-icon social-instagram" href="https://www.instagram.com/itx_azaan_10/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
                             <i className="fab fa-instagram"></i>
                         </a>
-                        <a className="social-icon social-facebook" href="https://www.facebook.com/reel/680324700873001" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                        <a className="social-icon social-facebook" href="https://www.facebook.com/azaan.ahmad.186590" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
                             <i className="fab fa-facebook-f"></i>
                         </a>
                         <a className="social-icon social-linkedin" href="https://www.linkedin.com/in/azaan-ahmed-846913348/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
