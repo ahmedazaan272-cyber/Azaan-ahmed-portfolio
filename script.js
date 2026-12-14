@@ -149,6 +149,12 @@ function Hero() {
                         <button type="button" className="btn btn-contact" onClick={() => scrollToSection('about')}>About Me</button>
                     </div>
                 </div>
+
+                <div className="hero-visual" aria-label="Azaan Ahmed profile portrait">
+                    <div className="profile-card">
+                        <img src="img.jpg" alt="Azaan Ahmed" />
+                    </div>
+                </div>
             </div>
         </section>
     );
